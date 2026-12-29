@@ -426,6 +426,8 @@
     <div class="day-tile" data-day="6"><div class="d">sat</div><span class="st">Off</span></div>
     <div class="day-tile" data-day="0"><div class="d">sun</div><span class="st">Off</span></div>
   </div>
+  <div style="position:relative;padding-top:56.25%;background:#111;margin:18px 0;max-width:960px"><iframe src="https://player.twitch.tv/?channel=nanatechcreativestudios&parent=nanatechcreativestudios.com&parent=www.nanatechcreativestudios.com" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen title="Nanatech Creative Studios live on Twitch"></iframe></div>
+  <p class="note">Live Mondays and Fridays 6–9 PM MST — watch right here, or open Twitch for chat.</p>
   <a class="btn" href="https://www.twitch.tv/nanatechcreativestudios" target="_blank" rel="noopener">Watch on Twitch</a>
   <a class="btn ghost" href="https://www.youtube.com/@NaNaTech-Gaming-LIVE" target="_blank" rel="noopener">VODs on YouTube</a>
 
@@ -894,7 +896,7 @@
   document.getElementById("postClose").addEventListener("click",closePost);
   scrimEl.addEventListener("click",closePost);
   document.addEventListener("keydown",function(e){if(e.key==="Escape")closePost();});
-  if(location.hash==="#printing"||location.hash==="#print"){go("print",false);}else if(location.hash.indexOf("#post-")===0){
+  if(location.hash==="#printing"||location.hash==="#print"){go("print",false);}else if(["#studio","#news","#contact","#start"].indexOf(location.hash)>=0){go(location.hash.slice(1),false);}else if(location.hash.indexOf("#post-")===0){
     go("news",false); openPost(location.hash.slice(1));
   }
 
