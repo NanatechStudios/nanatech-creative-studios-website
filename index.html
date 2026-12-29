@@ -252,7 +252,7 @@
     <a href="https://nanatechcreativestudios.com/web.html" style="padding:4px 0;color:#5c5c5c;text-decoration:none;font-weight:300;font-size:clamp(30px,5vw,44px);letter-spacing:-.02em;line-height:1.08">web</a>
     <a class="store-tab" href="https://nanatechcreativestudios.com/xtremis.html"><span class="chroma">xtremis</span></a>
     <a class="xtremis-tab" href="https://nanatechcreativestudios.com/store.html">store</a>
-    <button role="tab" data-panel="studio" data-scroll="print-shop" aria-selected="false">print</button>
+    <button role="tab" data-panel="print" aria-selected="false">print</button>
     <button role="tab" data-panel="studio" aria-selected="false">studio</button>
     <button role="tab" data-panel="news" aria-selected="false">news</button>
     <button role="tab" data-panel="contact" aria-selected="false">contact</button>
@@ -429,6 +429,10 @@
   <a class="btn" href="https://www.twitch.tv/nanatechcreativestudios" target="_blank" rel="noopener">Watch on Twitch</a>
   <a class="btn ghost" href="https://www.youtube.com/@NaNaTech-Gaming-LIVE" target="_blank" rel="noopener">VODs on YouTube</a>
 
+  </section>
+
+<!-- ============ PRINT ============ -->
+<section class="panel" id="panel-print">
   <h2 class="section" id="print-shop">the print shop<br>is warming up</h2>
   <div class="accentbar"></div>
   <div class="split">
@@ -458,8 +462,8 @@
   </div>
 
   <div class="facts" style="margin-top:22px">
-    <div class="fact"><div class="n">$20</div><div class="c">minimum order</div></div>
-    <div class="fact"><div class="n">$150+</div><div class="c">ships free</div></div>
+    <div class="fact"><div class="n">$50</div><div class="c">minimum order</div></div>
+    <div class="fact"><div class="n">$200+</div><div class="c">ships free</div></div>
     <div class="fact"><div class="n">50 + PR</div><div class="c">every state, plus Puerto Rico</div></div>
     <div class="fact"><div class="n">soon</div><div class="c">shop in setup — no storefront yet</div></div>
   </div>
@@ -890,7 +894,7 @@
   document.getElementById("postClose").addEventListener("click",closePost);
   scrimEl.addEventListener("click",closePost);
   document.addEventListener("keydown",function(e){if(e.key==="Escape")closePost();});
-  if(location.hash==="#printing"){go("studio",false);setTimeout(function(){var el=document.getElementById("print-shop");if(el)el.scrollIntoView()},100);}else if(location.hash.indexOf("#post-")===0){
+  if(location.hash==="#printing"||location.hash==="#print"){go("print",false);}else if(location.hash.indexOf("#post-")===0){
     go("news",false); openPost(location.hash.slice(1));
   }
 
