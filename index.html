@@ -359,7 +359,7 @@
         <span class="face back green">
           <span class="body">
             <span class="big" style="font-size:clamp(20px,4.8vw,28px);line-height:1.18">Custom prints · gaming &amp; desk accessories · prototypes &amp; parts</span>
-            <span class="sub" style="margin-top:8px">$50 minimum · free shipping over $200</span>
+            <span class="sub" style="margin-top:8px">$50 minimum · free shipping over $250</span>
           </span>
           <span class="label">Print shop</span>
         </span>
@@ -470,7 +470,7 @@
         <li><b>Studio colours</b> — black, banana yellow, lime green, and white
           <span class="colors"><i style="background:#111"></i><i style="background:#f5c400"></i><i style="background:#7ac400"></i><i style="background:#fff"></i></span></li>
       </ul>
-      <p class="lede"><b>Working man's pricing by size</b> — $50 minimum order, free shipping over $200:</p>
+      <p class="lede"><b>Working man's pricing by size</b> — $50 minimum order, free shipping over $250:</p>
       <ul class="metro">
         <li><b>Small, up to 4 in — $50</b> · keychains, knobs, brackets, small figures</li>
         <li><b>Medium, up to 8 in — $85</b> · phone stands, enclosures, decor</li>
@@ -486,7 +486,7 @@
 
   <div style="background:#1f1f1f;padding:20px;margin-top:22px;max-width:760px">
     <h3 style="margin:0 0 6px;font-weight:300;font-size:26px">shipping calculator</h3>
-    <p style="color:#cfcfd6;margin:0 0 14px">Flat rates, no surprises. Orders over $200 ship free.</p>
+    <p style="color:#cfcfd6;margin:0 0 14px">Flat rates, no surprises. Orders over $250 ship free.</p>
     <label style="display:block;margin-bottom:10px">Print size
       <select id="shipSize" style="display:block;margin-top:6px;padding:10px;font-size:16px;width:100%;max-width:340px">
         <option value="12">Small (up to 4 in) — $12 shipping</option>
@@ -506,16 +506,16 @@
   <script>
   (function(){var sz=document.getElementById("shipSize"),rg=document.getElementById("shipRegion"),tot=document.getElementById("shipTotal"),out=document.getElementById("shipOut");
   var extra={12:[0,3,5],18:[0,5,8],25:[0,7,12]};
-  function calc(){var t=parseFloat(tot.value)||0,base=parseFloat(sz.value),ship=t>200?0:base+extra[base][parseInt(rg.value)];
+  function calc(){var t=parseFloat(tot.value)||0,base=parseFloat(sz.value),ship=t>250?0:base+extra[base][parseInt(rg.value)];
     if(t<50){out.innerHTML="Minimum order is <b>$50</b>.";return;}
     out.innerHTML="Shipping: <b>"+(ship===0?"FREE 🍌":"$"+ship.toFixed(2))+"</b> · Grand total: <b>$"+(t+ship).toFixed(2)+"</b>"+
-    (ship>0?"<br><span style='color:#f5c400'>Add $"+(200.01-t).toFixed(2)+" more and shipping is free.</span>":"");}
+    (ship>0?"<br><span style='color:#f5c400'>Add $"+(250.01-t).toFixed(2)+" more and shipping is free.</span>":"");}
   sz.addEventListener("change",calc);rg.addEventListener("change",calc);tot.addEventListener("input",calc);calc();})();
   </script>
 
   <div class="facts" style="margin-top:22px">
     <div class="fact"><div class="n">$50</div><div class="c">minimum order</div></div>
-    <div class="fact"><div class="n">$200+</div><div class="c">ships free</div></div>
+    <div class="fact"><div class="n">$250+</div><div class="c">ships free</div></div>
     <div class="fact"><div class="n">50 + PR</div><div class="c">every state, plus Puerto Rico</div></div>
     <div class="fact"><div class="n">soon</div><div class="c">shop in setup — no storefront yet</div></div>
   </div>
@@ -636,7 +636,7 @@
         <p><em>From unfinished ideas to finished products.</em></p>
         <p><strong>The website went full Metro.</strong> If you've visited nanatechcreativestudios.com lately, you noticed: the site is now a Start screen. Live Tiles, pivot navigation, and an accent picker that recolors the whole site, just like a phone. Banana yellow is the house color, of course — but cobalt and the rest of the classic accents are in there if you want them. Our Play Store app wraps the site, so it became a Metro Start screen too, no update needed. We also added a proper Terms of Service and refreshed the Privacy Policy to match, because a real company should have its paperwork where people can find it.</p>
         <p><strong>The apps.</strong> TypeReady is live now at typingbananas.app. Chance of Bananas, Banana Compass, Banana Sound Meter, and Invoices Are Bananas are built and in development, with early Android downloads open from the website while the Google Play listings come together. The Metro 10 family — Launcher, Messaging, and <span class="chroma">Xtremis OS</span> — keeps moving too, bringing the Windows 10 Mobile feel to Android. Two rules never change: no ads, ever, and every app gets a web version so it works on a PC as well as a phone.</p>
-        <p><strong>The print shop.</strong> printing is still coming soon — the shop is in setup, and we'd rather open it right than open it fast. When the doors open: custom prints to order, gaming and desk accessories, prototypes and parts, shipped to all 50 states and Puerto Rico. $50 minimum, free shipping over $200. Ask Nana on the website can start a print-order email for you today, and the launch list is open by call or text at (623) 628-6342.</p>
+        <p><strong>The print shop.</strong> printing is still coming soon — the shop is in setup, and we'd rather open it right than open it fast. When the doors open: custom prints to order, gaming and desk accessories, prototypes and parts, shipped to all 50 states and Puerto Rico. $50 minimum, free shipping over $250. Ask Nana on the website can start a print-order email for you today, and the launch list is open by call or text at (623) 628-6342.</p>
         <p><strong>Streaming.</strong> Mondays and Fridays, 6–9 PM MST on Twitch — that's the permanent schedule. We're taking December to rest and reset, and Nana returns Friday, January 1, 2027 to start the year with the family. Tactical Mondays, family co-op, shooters, RPGs, and racing. VODs land on YouTube, announcements go out on X, and the Discord is open if you want to hang out between streams.</p>
         <p><strong>What's next.</strong> Play Store listings for the Banana apps, the print shop opening, and more Metro 10 progress. No dates we're not sure of — when something ships, you'll hear it here first, and in the monthly email if you're signed up.</p>
         <p>We're a small family studio in Arizona, building the things we wish existed. Thanks for tapping the tiles with us.</p>
@@ -737,7 +737,7 @@
       <div class="post-body">
         <p>The print shop is in setup — custom prints, gaming and desk accessories, prototypes and replacement parts, all in studio colours.</p>
         <p>Our printing shop is almost ready. When it opens we'll be taking orders for custom prints made to order, gaming and desk accessories like controller and headset stands, prototypes and test fits, and hard-to-find replacement parts.</p>
-        <p>Filament runs in studio colours — black, banana yellow, lime green, white and more. Every job has a $50 minimum order, and shipping is free on orders over $200.</p>
+        <p>Filament runs in studio colours — black, banana yellow, lime green, white and more. Every job has a $50 minimum order, and shipping is free on orders over $250.</p>
         <p><b>Working man's pricing by size:</b> Small (up to 4 in) $50 · Medium (up to 8 in) $85 · Large (up to 10 in) $140 · XL/multi-part quoted from $200. Design from a photo or sketch $35/hour, specialty filament +20%, rush 48-hour +35%, batch of 10+ saves 25%. Every job quoted before printing — no surprises.</p>
         <p>Want on the launch list? Call or text the business line at <a href="tel:+16236286342">(623) 628-6342</a> · <a href="/employees.html" style="color:#f5c400">team</a> and we'll let you know the moment orders open.</p>
       </div>
@@ -837,7 +837,7 @@
     <h3 class="order-title">start a print order</h3>
     <div class="accentbar"></div>
     <p class="lede" style="font-size:15.5px">The print shop is in setup, so this gets your request to the studio
-      ahead of the doors opening. $50 minimum order · free shipping over $200 · all 50 states plus Puerto Rico.
+      ahead of the doors opening. $50 minimum order · free shipping over $250 · all 50 states plus Puerto Rico.
       Fill this in and your own email app opens with everything pre-filled — review it and hit send there.
       Nothing is submitted from this page.</p>
     <form class="order" id="orderForm">
@@ -969,7 +969,7 @@
   /* Ask Nana FAQ */
   var faqs=[
     ["When does Nana stream?","Mondays and Fridays, 6–9 PM MST on Twitch — that's the permanent schedule. VODs go to YouTube, and announcements go out on X."],
-    ["Can I order a 3D print yet?","Not quite — the shop is in setup and there's no storefront yet. Call or text (623) 628-6342 to get on the launch list, or start a print-order email below so we know what you want. $50 minimum order, free shipping over $200, all 50 states plus Puerto Rico."],
+    ["Can I order a 3D print yet?","Not quite — the shop is in setup and there's no storefront yet. Call or text (623) 628-6342 to get on the launch list, or start a print-order email below so we know what you want. $50 minimum order, free shipping over $250, all 50 states plus Puerto Rico."],
     ["Where do I get the apps?","The Android apps are in development and headed to Google Play, with early downloads open now from the apps page. TypeReady is already live at typingbananas.app."],
     ["What is Metro 10?","Our Windows 10 Mobile-inspired family for Android: Metro 10 Launcher with Live Tiles, Action Center and a Feed panel, Metro 10 Messaging, and Xtremis OS taking the look system-wide. This site is wearing the same clothes."],
     ["How do I reach the studio?","Email ciao@nanatechcreativestudios.com, call or text (623) 628-6342, or find us on Twitch, YouTube, X, Discord, and Facebook. We're a family-run studio in Arizona, USA."]
