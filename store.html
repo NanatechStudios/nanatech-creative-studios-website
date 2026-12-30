@@ -263,12 +263,12 @@
   <p class="store-sub">Apps, gear, and Nanatech goods — one store. Apps link out to their Google Play listings as they go live; early Android downloads are open now.</p>
   <h2 style="font-size:36px;font-weight:200;margin:8px 0 14px">apps</h2>
   <div class="store-tiles">
-    <a class="store-tile yellow sz-w" href="https://github.com/nanatechstudios/metro-10-launcher" target="_blank" rel="noopener" style="text-decoration:none"><b>Metro 10 Launcher</b><p>W10M-style launcher — Live Tiles, Action Center, Feed panel.</p><p><b style="font-size:15px">Play soon</b></p></a>
-    <a class="store-tile blue sz-m" href="https://github.com/nanatechstudios/metro-10-messaging" target="_blank" rel="noopener" style="text-decoration:none"><b>Metro 10 Messaging</b><p>Tile-style messaging in the same family. Real SMS on the roadmap.</p><p><b style="font-size:15px">Play soon</b></p></a>
-    <a class="store-tile purple sz-m" href="https://github.com/nanatechstudios/xtremis-os" target="_blank" rel="noopener" style="text-decoration:none"><b>Xtremis OS</b><p>Metro system-wide on a Lineage base for Razer phones.</p><p><b style="font-size:15px">In development</b></p></a>
-    <a class="store-tile green sz-w" href="https://github.com/nanatechstudios/weather-app" target="_blank" rel="noopener" style="text-decoration:none"><b>Chance of Bananas</b><p>Our weather app. Forecasts, with a chance of bananas.</p><p><b style="font-size:15px">Play soon</b></p></a>
-    <a class="store-tile blue sz-m" href="https://github.com/nanatechstudios/banana-compass" target="_blank" rel="noopener" style="text-decoration:none"><b>Banana Compass</b><p>Compass, level, altimeter, and weather in one pocket tool.</p><p><b style="font-size:15px">Play soon</b></p></a>
-    <div class="store-tile purple sz-s"><b>Banana Sound Meter</b><p>A dB meter for gamers. No audio is ever recorded.</p><p><b style="font-size:15px">Play soon</b></p></div>
+    <a class="store-tile yellow sz-w" href="https://github.com/nanatechstudios/metro-10-launcher" target="_blank" rel="noopener" style="text-decoration:none" data-flip-icon="tiles" data-flip-label="Metro 10 Launcher"><b>Metro 10 Launcher</b><p>W10M-style launcher — Live Tiles, Action Center, Feed panel.</p><p><b style="font-size:15px">Play soon</b></p></a>
+    <a class="store-tile blue sz-m" href="https://github.com/nanatechstudios/metro-10-messaging" target="_blank" rel="noopener" style="text-decoration:none" data-flip-icon="chat" data-flip-label="Metro 10 Messaging"><b>Metro 10 Messaging</b><p>Tile-style messaging in the same family. Real SMS on the roadmap.</p><p><b style="font-size:15px">Play soon</b></p></a>
+    <a class="store-tile purple sz-m" href="https://github.com/nanatechstudios/xtremis-os" target="_blank" rel="noopener" style="text-decoration:none" data-flip-icon="gear" data-flip-label="Xtremis OS"><b>Xtremis OS</b><p>Metro system-wide on a Lineage base for Razer phones.</p><p><b style="font-size:15px">In development</b></p></a>
+    <a class="store-tile green sz-w" href="https://github.com/nanatechstudios/weather-app" target="_blank" rel="noopener" style="text-decoration:none" data-flip-icon="cloud" data-flip-label="Chance of Bananas"><b>Chance of Bananas</b><p>Our weather app. Forecasts, with a chance of bananas.</p><p><b style="font-size:15px">Play soon</b></p></a>
+    <a class="store-tile blue sz-m" href="https://github.com/nanatechstudios/banana-compass" target="_blank" rel="noopener" style="text-decoration:none" data-flip-icon="compass" data-flip-label="Banana Compass"><b>Banana Compass</b><p>Compass, level, altimeter, and weather in one pocket tool.</p><p><b style="font-size:15px">Play soon</b></p></a>
+    <div class="store-tile purple sz-s" data-flip-icon="sound" data-flip-label="Banana Sound Meter"><b>Banana Sound Meter</b><p>A dB meter for gamers. No audio is ever recorded.</p><p><b style="font-size:15px">Play soon</b></p></div>
     <div class="store-tile yellow sz-m"><b>Invoices Are Bananas</b><p>Invoices, estimates, receipts with PDF export. Free for 3 a month.</p><p><b style="font-size:15px">Play soon</b></p></div>
     <a class="store-tile green sz-s" href="https://typingbananas.app" target="_blank" rel="noopener" style="text-decoration:none"><b>TypeReady</b><p>Typing practice that gets you ready for the real test.</p><p><b style="font-size:15px">Live now</b></p></a>
     <a class="store-tile yellow sz-w" href="https://drive.google.com/drive/folders/1mV-SayDFzrf7n8ynNMT5JQ1SsUUZO8cc" target="_blank" rel="noopener" style="text-decoration:none"><b>Early download</b><p>Android builds straight from the studio, before Google Play.</p><p><b style="font-size:15px">Get the apps</b></p></a>
@@ -347,6 +347,34 @@ document.querySelectorAll('.pp-cat').forEach(function(btn){
 addEventListener("touchstart",function(e){if(scrollY<=0)y0=e.touches[0].clientY;},{passive:true});
 addEventListener("touchmove",function(e){if(y0===null)return;pull=e.touches[0].clientY-y0;if(pull>10)el.style.top=Math.min(pull-40,30)+"px";},{passive:true});
 addEventListener("touchend",function(){if(pull>90){el.textContent="🍌 refreshing…";el.style.fontSize="16px";el.style.color="#f5c400";setTimeout(function(){location.reload();},250);}else{el.style.top="-50px";}y0=null;pull=0;});})();
+</script>
+
+<style>
+.autoflip{position:relative;overflow:hidden;perspective:900px}
+.autoflip .af-inner{position:absolute;inset:0;transform-style:preserve-3d;animation:tileflip 12s cubic-bezier(.6,.05,.25,1) infinite}
+.autoflip .af-face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.autoflip .af-back{transform:rotateX(180deg);display:grid;place-items:center;color:#fff}
+.autoflip .af-back svg{width:64px;height:64px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:square;stroke-linejoin:miter;margin-bottom:22px}
+.autoflip .af-label{position:absolute;left:10px;bottom:8px;font-size:13.5px;font-weight:600;color:#fff}
+@media(prefers-reduced-motion:reduce){.autoflip .af-inner{animation:none}}
+</style>
+<script>
+(function(){
+ var ICONS={"tiles":'<rect x="5" y="5" width="17" height="17"/><rect x="26" y="5" width="17" height="17"/><rect x="5" y="26" width="17" height="17"/><rect x="26" y="26" width="7" height="7"/><rect x="36" y="26" width="7" height="7"/><rect x="26" y="36" width="17" height="7"/>',"keys":'<rect x="4" y="13" width="40" height="22"/><path d="M10 20h3M18 20h3M26 20h3M34 20h3M10 27h3M34 27h3M16 29h16"/>',"mail":'<rect x="5" y="11" width="38" height="26"/><path d="M5 13l19 14 19-14"/>',"phone":'<path d="M12 6h8l3 10-6 5a26 26 0 0 0 10 10l5-6 10 3v8a4 4 0 0 1-4 4C20 39 9 28 8 10a4 4 0 0 1 4-4z"/>',"play":'<circle cx="24" cy="24" r="19"/><path d="M19 15l14 9-14 9z"/>',"chat":'<path d="M6 8h36v24H20l-9 8v-8H6z"/><path d="M13 17h22M13 24h14"/>',"gear":'<circle cx="24" cy="24" r="6"/><path d="M24 5v7M24 36v7M5 24h7M36 24h7M11 11l5 5M32 32l5 5M37 11l-5 5M16 32l-5 5"/>',"cloud":'<path d="M13 36h24a8 8 0 0 0 1-16 13 13 0 0 0-25-2 9 9 0 0 0 0 18z"/><circle cx="36" cy="10" r="4"/>',"compass":'<circle cx="24" cy="24" r="19"/><path d="M31 17l-4 10-10 4 4-10z"/>',"sound":'<path d="M8 20v8h6l9 8V12l-9 8z"/><path d="M29 17a10 10 0 0 1 0 14M34 12a17 17 0 0 1 0 24"/>',"doc":'<path d="M12 5h16l8 8v30H12z"/><path d="M28 5v8h8M18 22h13M18 29h13M18 36h8"/>',"people":'<circle cx="17" cy="16" r="7"/><path d="M4 42c0-8 6-12 13-12s13 4 13 12M33 10a7 7 0 0 1 0 13M36 31c5 1 8 5 8 11"/>',"down":'<path d="M24 6v24M14 21l10 10 10-10M7 41h34"/>'};
+ document.querySelectorAll('[data-flip-icon]').forEach(function(tile,i){
+  var cs=getComputedStyle(tile),bg=cs.backgroundColor,pad=cs.padding;
+  var m=bg.match(/\d+/g),lum=m?(0.299*m[0]+0.587*m[1]+0.114*m[2]):0;
+  var backBg=lum>150?'#5c2d91':bg;
+  var inner=document.createElement('span');inner.className='af-inner';
+  inner.style.animationDelay=(i*2.7)+'s';inner.style.animationDuration=(11+(i%4)*1.3)+'s';
+  var front=document.createElement('span');front.className='af-face';front.style.background=bg;front.style.padding=pad;front.style.boxSizing='border-box';
+  while(tile.firstChild)front.appendChild(tile.firstChild);
+  var back=document.createElement('span');back.className='af-face af-back';back.style.background=backBg;
+  back.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true">'+(ICONS[tile.dataset.flipIcon]||ICONS.tiles)+'</svg><span class="af-label">'+(tile.dataset.flipLabel||'')+'</span>';
+  inner.appendChild(front);inner.appendChild(back);tile.appendChild(inner);
+  tile.style.padding='0';tile.classList.add('autoflip');
+ });
+})();
 </script>
 </body>
 </html>
