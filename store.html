@@ -362,7 +362,7 @@ addEventListener("touchend",function(){if(pull>90){el.textContent="🍌 refreshi
 (function(){
  var ICONS={"tiles":'<rect x="5" y="5" width="17" height="17"/><rect x="26" y="5" width="17" height="17"/><rect x="5" y="26" width="17" height="17"/><rect x="26" y="26" width="7" height="7"/><rect x="36" y="26" width="7" height="7"/><rect x="26" y="36" width="17" height="7"/>',"keys":'<rect x="4" y="13" width="40" height="22"/><path d="M10 20h3M18 20h3M26 20h3M34 20h3M10 27h3M34 27h3M16 29h16"/>',"mail":'<rect x="5" y="11" width="38" height="26"/><path d="M5 13l19 14 19-14"/>',"phone":'<path d="M12 6h8l3 10-6 5a26 26 0 0 0 10 10l5-6 10 3v8a4 4 0 0 1-4 4C20 39 9 28 8 10a4 4 0 0 1 4-4z"/>',"play":'<circle cx="24" cy="24" r="19"/><path d="M19 15l14 9-14 9z"/>',"chat":'<path d="M6 8h36v24H20l-9 8v-8H6z"/><path d="M13 17h22M13 24h14"/>',"gear":'<circle cx="24" cy="24" r="6"/><path d="M24 5v7M24 36v7M5 24h7M36 24h7M11 11l5 5M32 32l5 5M37 11l-5 5M16 32l-5 5"/>',"cloud":'<path d="M13 36h24a8 8 0 0 0 1-16 13 13 0 0 0-25-2 9 9 0 0 0 0 18z"/><circle cx="36" cy="10" r="4"/>',"compass":'<circle cx="24" cy="24" r="19"/><path d="M31 17l-4 10-10 4 4-10z"/>',"sound":'<path d="M8 20v8h6l9 8V12l-9 8z"/><path d="M29 17a10 10 0 0 1 0 14M34 12a17 17 0 0 1 0 24"/>',"doc":'<path d="M12 5h16l8 8v30H12z"/><path d="M28 5v8h8M18 22h13M18 29h13M18 36h8"/>',"people":'<circle cx="17" cy="16" r="7"/><path d="M4 42c0-8 6-12 13-12s13 4 13 12M33 10a7 7 0 0 1 0 13M36 31c5 1 8 5 8 11"/>',"down":'<path d="M24 6v24M14 21l10 10 10-10M7 41h34"/>'};
  document.querySelectorAll('[data-flip-icon]').forEach(function(tile,i){
-  var cs=getComputedStyle(tile),bg=cs.backgroundColor,pad=cs.padding;
+  var cs=getComputedStyle(tile),bg=cs.backgroundColor,pad=cs.padding;tile.style.minHeight=tile.offsetHeight+'px';
   var m=bg.match(/\d+/g),lum=m?(0.299*m[0]+0.587*m[1]+0.114*m[2]):0;
   var backBg=lum>150?'#5c2d91':bg;
   var inner=document.createElement('span');inner.className='af-inner';
@@ -372,7 +372,7 @@ addEventListener("touchend",function(){if(pull>90){el.textContent="🍌 refreshi
   var back=document.createElement('span');back.className='af-face af-back';back.style.background=backBg;
   back.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true">'+(ICONS[tile.dataset.flipIcon]||ICONS.tiles)+'</svg><span class="af-label">'+(tile.dataset.flipLabel||'')+'</span>';
   inner.appendChild(front);inner.appendChild(back);tile.appendChild(inner);
-  tile.style.padding='0';tile.classList.add('autoflip');
+  tile.style.padding='0';tile.classList.add('autoflip');var fit=function(){tile.style.minHeight=Math.max(tile.offsetHeight,front.scrollHeight)+'px'};window.addEventListener('resize',fit);
  });
 })();
 </script>
