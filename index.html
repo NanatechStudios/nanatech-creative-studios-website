@@ -305,10 +305,14 @@
     <button class="tile m flip d1" onclick="location.href='store.html'" aria-label="Chance of Bananas weather app — go to the store">
       <span class="inner">
         <span class="face teal">
-          <span class="glyph"><svg><use href="#i-cloud"/></svg></span>
-          <span class="label">Chance of Bananas</span>
+          <span class="body">
+            <span class="big" id="wxTemp" style="font-size:44px;line-height:1">--°</span>
+            <span style="display:block;font-size:15px;margin-top:4px" id="wxCond">Phoenix, Arizona</span>
+            <span style="display:block;font-size:13px;opacity:.85" id="wxHiLo">loading weather…</span>
+          </span>
+          <span class="label">Weather</span>
         </span>
-        <span class="face back teal"><span class="glyph" style="color:#fff;padding-bottom:24px"><svg style="width:64px;height:64px;stroke:#fff"><use href="#i-cloud"/></svg></span><span class="label">Weather</span></span>
+        <span class="face back teal"><span class="glyph" style="color:#fff;padding-bottom:24px"><svg style="width:64px;height:64px;stroke:#fff"><use href="#i-cloud"/></svg></span><span class="label">Chance of Bananas</span></span>
       </span>
     </button>
 
@@ -1049,6 +1053,18 @@ addEventListener("touchend",function(){if(pull>90){el.textContent="🍌 refreshi
   inner.appendChild(front);inner.appendChild(back);tile.appendChild(inner);
   tile.style.padding='0';tile.classList.add('autoflip');var fit=function(){tile.style.minHeight=Math.max(tile.offsetHeight,front.scrollHeight)+'px'};window.addEventListener('resize',fit);
  });
+})();
+</script>
+
+<script>
+(function(){
+ var cond={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Foggy',48:'Foggy',51:'Light drizzle',53:'Drizzle',55:'Drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',71:'Light snow',73:'Snow',75:'Heavy snow',80:'Showers',81:'Showers',82:'Heavy showers',95:'Thunderstorm',96:'Thunderstorm',99:'Thunderstorm'};
+ fetch('https://api.open-meteo.com/v1/forecast?latitude=33.45&longitude=-112.07&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&temperature_unit=fahrenheit&timezone=America%2FPhoenix&forecast_days=1')
+ .then(function(r){return r.json()}).then(function(d){
+   document.getElementById('wxTemp').textContent=Math.round(d.current.temperature_2m)+'°';
+   document.getElementById('wxCond').textContent=(cond[d.current.weather_code]||'Phoenix')+' · Phoenix, Arizona';
+   document.getElementById('wxHiLo').textContent='H '+Math.round(d.daily.temperature_2m_max[0])+'°  L '+Math.round(d.daily.temperature_2m_min[0])+'°';
+ }).catch(function(){document.getElementById('wxHiLo').textContent='Chance of bananas 🍌';});
 })();
 </script>
 </body>
