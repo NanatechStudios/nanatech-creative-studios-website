@@ -18,7 +18,8 @@
   .tag{font-size:24px;font-weight:300;color:#fff;margin:6px 0 8px}
   .sub{color:#9a9aa5;margin:0 0 28px;max-width:760px}
   .promo{width:100%;height:auto;display:block;border:1px solid #1d2b16;margin:0 0 36px}
-  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin:0 0 36px}
+  .tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0 0 36px}
+  @media(min-width:760px){.tiles{grid-template-columns:repeat(4,1fr)}.tile.sz-w{grid-column:span 2}.tile.sz-s{min-height:70px}}
   .tile{background:#101408;border:1px solid #44d62c;padding:18px 20px;min-height:150px}
   .tile.solid{background:#44d62c;color:#000;border-color:#44d62c}
   .tile.banana{background:#f5c400;color:#000;border-color:#f5c400}
@@ -84,12 +85,13 @@
   <img class="promo" src="xtremis-assets/promo-panel.webp" alt="Xtremis OS coming soon promo — dark Live Tiles with neon green outlines">
 
   <div class="tiles">
-    <div class="tile solid"><h3>MK 1 beta</h3><p>Our first suit. Honest beta label, daily-driver standard: if it can't be your only phone, it's not done. We finish what we start.</p></div>
+    <div class="tile solid sz-w"><h3>MK 1 beta</h3><p>Our first suit. Honest beta label, daily-driver standard: if it can't be your only phone, it's not done. We finish what we start.</p></div>
     <div class="tile"><h3>Razer Phone 1 + 2</h3><p>Built for gaming phones. 120Hz, front speakers, Chroma RGB logo glowing with your notifications. Phone 2 is the hero, Phone 1 the budget option.</p></div>
     <div class="tile"><h3>Live Tiles, alive</h3><p>Transparent tiles, folders, three columns. People flips faces, Weather flips forecast, News flips headlines. No dead icons anywhere.</p></div>
     <div class="tile"><h3>People Hub is back</h3><p>The best of Windows Phone 8.1 restored — contacts, what's new, together — with Windows 10 Mobile vision and 2026 features.</p></div>
     <div class="tile"><h3>Every pixel Metro</h3><p>Lock screen, Action Center, status bar, volume panel, Settings, keyboard, dialer — all Metro. Only other people's Play Store apps look Android.</p></div>
-    <div class="tile banana"><h3>Gamer Mode</h3><p>Dark tiles, neon green outlines, black wallpaper, performance unleashed. Triple-press power to toggle. Also pickable as a theme anytime.</p></div>
+    <div class="tile sz-s" style="background:#f5c400;color:#000" aria-hidden="true"><h3>🍌</h3></div>
+    <div class="tile banana sz-w"><h3>Gamer Mode</h3><p>Dark tiles, neon green outlines, black wallpaper, performance unleashed. Triple-press power to toggle. Also pickable as a theme anytime.</p></div>
   </div>
 
   <h2>the <span class="g">look</span></h2>
