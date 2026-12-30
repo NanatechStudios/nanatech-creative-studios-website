@@ -153,5 +153,11 @@
     <span>Nanatech Creative Studios LLC · Arizona, USA · Disabled &amp; veteran owned</span>
   </footer>
 </div>
+<script>
+(function(){var y0=null,pull=0,el=document.createElement("div");el.textContent="🍌";el.style.cssText="position:fixed;top:-50px;left:50%;transform:translateX(-50%);font-size:30px;z-index:9999;transition:top .2s;pointer-events:none";document.body.appendChild(el);
+addEventListener("touchstart",function(e){if(scrollY<=0)y0=e.touches[0].clientY;},{passive:true});
+addEventListener("touchmove",function(e){if(y0===null)return;pull=e.touches[0].clientY-y0;if(pull>10)el.style.top=Math.min(pull-40,30)+"px";},{passive:true});
+addEventListener("touchend",function(){if(pull>90){el.textContent="🍌 refreshing…";el.style.fontSize="16px";el.style.color="#f5c400";setTimeout(function(){location.reload();},250);}else{el.style.top="-50px";}y0=null;pull=0;});})();
+</script>
 </body>
 </html>
