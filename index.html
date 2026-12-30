@@ -493,17 +493,24 @@
         <option value="18">Medium (up to 8 in) — $18 shipping</option>
         <option value="25">Large (up to 10 in) — $25 shipping</option>
       </select></label>
+    <label style="display:block;margin-bottom:10px">Ship to
+      <select id="shipRegion" style="display:block;margin-top:6px;padding:10px;font-size:16px;width:100%;max-width:340px">
+        <option value="0">West (AZ, CA, NV, UT, CO, NM, WA, OR, ID, MT, WY)</option>
+        <option value="1">Central (TX, Midwest, Plains)</option>
+        <option value="2">East (FL, East Coast, New England, PR)</option>
+      </select></label>
     <label style="display:block;margin-bottom:14px">Order total ($)
       <input id="shipTotal" type="number" min="50" step="1" value="85" style="display:block;margin-top:6px;padding:10px;font-size:16px;width:100%;max-width:340px"></label>
     <p id="shipOut" style="font-size:19px;margin:0"></p>
   </div>
   <script>
-  (function(){var sz=document.getElementById("shipSize"),tot=document.getElementById("shipTotal"),out=document.getElementById("shipOut");
-  function calc(){var t=parseFloat(tot.value)||0,ship=t>200?0:parseFloat(sz.value);
+  (function(){var sz=document.getElementById("shipSize"),rg=document.getElementById("shipRegion"),tot=document.getElementById("shipTotal"),out=document.getElementById("shipOut");
+  var extra={12:[0,3,5],18:[0,5,8],25:[0,7,12]};
+  function calc(){var t=parseFloat(tot.value)||0,base=parseFloat(sz.value),ship=t>200?0:base+extra[base][parseInt(rg.value)];
     if(t<50){out.innerHTML="Minimum order is <b>$50</b>.";return;}
     out.innerHTML="Shipping: <b>"+(ship===0?"FREE 🍌":"$"+ship.toFixed(2))+"</b> · Grand total: <b>$"+(t+ship).toFixed(2)+"</b>"+
     (ship>0?"<br><span style='color:#f5c400'>Add $"+(200.01-t).toFixed(2)+" more and shipping is free.</span>":"");}
-  sz.addEventListener("change",calc);tot.addEventListener("input",calc);calc();})();
+  sz.addEventListener("change",calc);rg.addEventListener("change",calc);tot.addEventListener("input",calc);calc();})();
   </script>
 
   <div class="facts" style="margin-top:22px">
