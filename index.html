@@ -970,6 +970,7 @@
   if(location.hash==="#printing"||location.hash==="#print"){go("print",false);}else if(["#studio","#news","#contact","#start"].indexOf(location.hash)>=0){go(location.hash.slice(1),false);}else if(location.hash.indexOf("#post-")===0){
     go("news",false); openPost(location.hash.slice(1));
   }
+  if(location.hash)history.replaceState(null,"",location.pathname+location.search);
 
   /* Ask Nana FAQ */
   var faqs=[
