@@ -208,8 +208,15 @@
   .store-h1{font-size:clamp(52px,9vw,84px);font-weight:200;line-height:.95;margin:18px 0 4px;color:#fff}
   .store-coming{display:inline-block;background:#44d62c;color:#000;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:14px;padding:6px 14px;margin:14px 0 10px}
   .store-sub{color:#cfcfd6;font-size:18px;font-weight:300;max-width:760px;margin:6px 0 28px}
-  .store-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:0 0 36px}
-  .store-tile{background:#1f1f1f;padding:22px;min-height:170px}
+  .store-tiles{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:var(--unit);grid-auto-flow:dense;gap:var(--gap);margin:0 0 36px}
+  @media(min-width:900px){.store-tiles{grid-template-columns:repeat(8,1fr)}}
+  .store-tile{background:#1f1f1f;padding:16px;overflow:hidden;position:relative}
+  .store-tile.sz-w{grid-column:span 4;grid-row:span 2}
+  .store-tile.sz-m{grid-column:span 2;grid-row:span 2}
+  .store-tile.sz-s{grid-column:span 2;grid-row:span 1;padding:12px 14px}
+  .store-tile.sz-s b{font-size:19px;margin-bottom:2px}
+  .store-tile.sz-s p{display:none}
+  .store-tile.sz-s p:last-child{display:block}
   .store-tile b{display:block;font-size:28px;font-weight:300;color:#fff;margin-bottom:8px}
   .store-tile p{margin:0;color:#cfcfd6}
   .store-tile .price{font-size:34px;font-weight:200;color:#fff}
@@ -256,22 +263,22 @@
   <p class="store-sub">Apps, gear, and Nanatech goods — one store. Apps link out to their Google Play listings as they go live; early Android downloads are open now.</p>
   <h2 style="font-size:36px;font-weight:200;margin:8px 0 14px">apps</h2>
   <div class="store-tiles">
-    <a class="store-tile yellow" href="https://github.com/nanatechstudios/metro-10-launcher" target="_blank" rel="noopener" style="text-decoration:none"><b>Metro 10 Launcher</b><p>W10M-style launcher — Live Tiles, Action Center, Feed panel.</p><p><b style="font-size:15px">Play soon</b></p></a>
-    <a class="store-tile blue" href="https://github.com/nanatechstudios/metro-10-messaging" target="_blank" rel="noopener" style="text-decoration:none"><b>Metro 10 Messaging</b><p>Tile-style messaging in the same family. Real SMS on the roadmap.</p><p><b style="font-size:15px">Play soon</b></p></a>
-    <a class="store-tile purple" href="https://github.com/nanatechstudios/xtremis-os" target="_blank" rel="noopener" style="text-decoration:none"><b>Xtremis OS</b><p>Metro system-wide on a Lineage base for Razer phones.</p><p><b style="font-size:15px">In development</b></p></a>
-    <a class="store-tile green" href="https://github.com/nanatechstudios/weather-app" target="_blank" rel="noopener" style="text-decoration:none"><b>Chance of Bananas</b><p>Our weather app. Forecasts, with a chance of bananas.</p><p><b style="font-size:15px">Play soon</b></p></a>
-    <a class="store-tile blue" href="https://github.com/nanatechstudios/banana-compass" target="_blank" rel="noopener" style="text-decoration:none"><b>Banana Compass</b><p>Compass, level, altimeter, and weather in one pocket tool.</p><p><b style="font-size:15px">Play soon</b></p></a>
-    <div class="store-tile purple"><b>Banana Sound Meter</b><p>A dB meter for gamers. No audio is ever recorded.</p><p><b style="font-size:15px">Play soon</b></p></div>
-    <div class="store-tile yellow"><b>Invoices Are Bananas</b><p>Invoices, estimates, receipts with PDF export. Free for 3 a month.</p><p><b style="font-size:15px">Play soon</b></p></div>
-    <a class="store-tile green" href="https://typingbananas.app" target="_blank" rel="noopener" style="text-decoration:none"><b>TypeReady</b><p>Typing practice that gets you ready for the real test.</p><p><b style="font-size:15px">Live now</b></p></a>
-    <a class="store-tile yellow" href="https://drive.google.com/drive/folders/1mV-SayDFzrf7n8ynNMT5JQ1SsUUZO8cc" target="_blank" rel="noopener" style="text-decoration:none"><b>Early download</b><p>Android builds straight from the studio, before Google Play.</p><p><b style="font-size:15px">Get the apps</b></p></a>
+    <a class="store-tile yellow sz-w" href="https://github.com/nanatechstudios/metro-10-launcher" target="_blank" rel="noopener" style="text-decoration:none"><b>Metro 10 Launcher</b><p>W10M-style launcher — Live Tiles, Action Center, Feed panel.</p><p><b style="font-size:15px">Play soon</b></p></a>
+    <a class="store-tile blue sz-m" href="https://github.com/nanatechstudios/metro-10-messaging" target="_blank" rel="noopener" style="text-decoration:none"><b>Metro 10 Messaging</b><p>Tile-style messaging in the same family. Real SMS on the roadmap.</p><p><b style="font-size:15px">Play soon</b></p></a>
+    <a class="store-tile purple sz-m" href="https://github.com/nanatechstudios/xtremis-os" target="_blank" rel="noopener" style="text-decoration:none"><b>Xtremis OS</b><p>Metro system-wide on a Lineage base for Razer phones.</p><p><b style="font-size:15px">In development</b></p></a>
+    <a class="store-tile green sz-w" href="https://github.com/nanatechstudios/weather-app" target="_blank" rel="noopener" style="text-decoration:none"><b>Chance of Bananas</b><p>Our weather app. Forecasts, with a chance of bananas.</p><p><b style="font-size:15px">Play soon</b></p></a>
+    <a class="store-tile blue sz-m" href="https://github.com/nanatechstudios/banana-compass" target="_blank" rel="noopener" style="text-decoration:none"><b>Banana Compass</b><p>Compass, level, altimeter, and weather in one pocket tool.</p><p><b style="font-size:15px">Play soon</b></p></a>
+    <div class="store-tile purple sz-s"><b>Banana Sound Meter</b><p>A dB meter for gamers. No audio is ever recorded.</p><p><b style="font-size:15px">Play soon</b></p></div>
+    <div class="store-tile yellow sz-m"><b>Invoices Are Bananas</b><p>Invoices, estimates, receipts with PDF export. Free for 3 a month.</p><p><b style="font-size:15px">Play soon</b></p></div>
+    <a class="store-tile green sz-s" href="https://typingbananas.app" target="_blank" rel="noopener" style="text-decoration:none"><b>TypeReady</b><p>Typing practice that gets you ready for the real test.</p><p><b style="font-size:15px">Live now</b></p></a>
+    <a class="store-tile yellow sz-w" href="https://drive.google.com/drive/folders/1mV-SayDFzrf7n8ynNMT5JQ1SsUUZO8cc" target="_blank" rel="noopener" style="text-decoration:none"><b>Early download</b><p>Android builds straight from the studio, before Google Play.</p><p><b style="font-size:15px">Get the apps</b></p></a>
   </div>
   <h2 style="font-size:36px;font-weight:200;margin:8px 0 14px">gear</h2>
   <div class="store-tiles">
-    <div class="store-tile green"><b>Excellent</b><p><span class="chroma">Xtremis</span> phone shipped</p><p class="price">$500</p></div>
-    <div class="store-tile blue"><b>Good</b><p><span class="chroma">Xtremis</span> phone shipped</p><p class="price">$400</p></div>
-    <div class="store-tile yellow"><b>Poor</b><p><span class="chroma">Xtremis</span> phone shipped</p><p class="price">$300</p></div>
-    <div class="store-tile purple"><b>Cases</b><p>3D printed, colors, Chroma window</p><p>Coming soon</p></div>
+    <div class="store-tile green sz-w"><b>Excellent</b><p><span class="chroma">Xtremis</span> phone shipped</p><p class="price">$500</p></div>
+    <div class="store-tile blue sz-m"><b>Good</b><p><span class="chroma">Xtremis</span> phone shipped</p><p class="price">$400</p></div>
+    <div class="store-tile yellow sz-s"><b>Poor</b><p><span class="chroma">Xtremis</span> phone shipped</p><p class="price">$300</p></div>
+    <div class="store-tile purple sz-m"><b>Cases</b><p>3D printed, colors, Chroma window</p><p>Coming soon</p></div>
   </div>
   <section id="paypalCheckout">
 <h2>PayPal checkout &amp; donations</h2>
