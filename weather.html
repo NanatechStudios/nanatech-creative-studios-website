@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="description" content="Chance of Bananas weather app demo — live Phoenix, Arizona weather, Metro style. Arizona, USA.">
-<title>Chance of Bananas — Nanatech Creative Studios</title>
+<title>Chance of Bananas — Nanatech Creative Studios</title><link rel="icon" type="image/svg+xml" href="nanatech-icon.svg"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
   button,[role="button"]{min-height:2rem}
   body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
@@ -337,5 +337,5 @@ addEventListener("touchstart",function(e){if(scrollY<=0)y0=e.touches[0].clientY;
 addEventListener("touchmove",function(e){if(y0===null)return;pull=e.touches[0].clientY-y0;if(pull>10)el.style.top=Math.min(pull-40,30)+"px";},{passive:true});
 addEventListener("touchend",function(){if(pull>90){el.textContent="🍌 refreshing…";el.style.fontSize="16px";el.style.color="#f5c400";setTimeout(function(){location.reload();},250);}else{el.style.top="-50px";}y0=null;pull=0;});})();
 </script>
-</body>
+<script>(function(){function t(){var e=document.getElementById('statusClock');if(e)e.textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});}t();setInterval(t,30000);})();</script></body>
 </html>
