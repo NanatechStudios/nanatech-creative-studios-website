@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Pillola pill reminder prototype by Nanatech Creative Studios. Metro style, banana inside. Arizona, USA.">
+<title>Pillola — Nanatech Creative Studios</title>
+<style>
+  button,[role="button"]{min-height:2rem}
+  body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  :root{
+    --accent:#f5c400; --accent-ink:#000;
+    --bg:#000; --ink:#fff; --dim:#a6a6a6; --faint:#767676;
+    --banana:#f5c400; --tile-dark:#1f1f1f;
+    --gap:8px; --unit:84px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);overflow-x:clip;
+    font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Roboto,Arial,sans-serif;
+    font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 14px 56px}
+  @media(min-width:700px){.wrap{padding:0 24px 72px}}
+
+  /* status bar */
+  .status{display:flex;align-items:center;gap:10px;padding:10px 14px 0;max-width:1120px;margin:0 auto;
+    font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  @media(min-width:700px){.status{padding:12px 24px 0}}
+  .status .chip{background:var(--accent);color:var(--accent-ink);padding:3px 8px;font-weight:700;letter-spacing:.18em;transition:background .35s;white-space:nowrap}
+  .status .tagline{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #statusClock{white-space:nowrap}
+  @media(max-width:560px){.status .tagline{display:none}}
+  .status .spacer{flex:1}
+  .status svg{width:16px;height:16px;fill:var(--dim)}
+  .status .batt{width:24px;height:11px;border:1.5px solid #44d62c;position:relative}
+  .status .batt::before{content:"";position:absolute;inset:1.5px;right:5px;background:#44d62c}
+  .status .batt::after{content:"";position:absolute;right:-5px;top:2px;width:3px;height:5px;background:#44d62c}
+
+  /* pivot */
+  header{position:sticky;top:0;z-index:30;background:rgba(0,0,0,.94);backdrop-filter:blur(8px)}
+  .apptitle{max-width:1120px;margin:0 auto;padding:18px 14px 0;font-size:12.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+  @media(min-width:700px){.apptitle{padding:22px 24px 0}}
+  .apptitle b{color:var(--banana);font-weight:700}
+  nav.pivot{max-width:1120px;margin:0 auto;padding:2px 14px 12px;display:flex;flex-wrap:wrap;gap:2px 20px}
+  @media(min-width:700px){nav.pivot{padding:2px 24px 16px;gap:2px 34px}}
+  .pivot button{appearance:none;background:none;border:0;padding:4px 0;cursor:pointer;color:#5c5c5c;
+    font:inherit;font-weight:300;font-size:clamp(30px,5vw,44px);letter-spacing:-.02em;line-height:1.08;transition:color .2s}
+  .pivot button:hover{color:#c8c8c8}
+  .pivot a.xtremis-tab{padding:4px 0;color:#44d62c;text-decoration:none;font-weight:300;font-size:clamp(30px,5vw,44px);letter-spacing:-.02em;line-height:1.08;transition:color .2s}
+  .pivot a.xtremis-tab:hover{color:#7dff6a}
+  .pivot a.store-tab{padding:4px 0;text-decoration:none;font-weight:300;font-size:clamp(30px,5vw,44px);letter-spacing:-.02em;line-height:1.08;background:linear-gradient(90deg,#ff004c,#ff8a00,#ffee00,#44d62c,#00c2ff,#7a00ff,#ff004c);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:chroma 4s linear infinite}
+  @keyframes chroma{to{background-position:200% 0}}
+  .pivot button[aria-selected="true"]{color:#fff}
+  .pivot button:focus-visible,.tile:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+  .panel{display:none;animation:panelin .45s cubic-bezier(.1,.9,.2,1) both}
+  .panel.on{display:block}
+  @keyframes panelin{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+
+  /* tile grid */
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:var(--unit);grid-auto-flow:dense;gap:var(--gap)}
+  @media(min-width:900px){.grid{grid-template-columns:repeat(8,1fr)}}
+  .tile{position:relative;display:block;overflow:hidden;text-decoration:none;color:#fff;background:var(--tile-dark);
+    border:0;padding:0;text-align:left;font:inherit;cursor:pointer;transition:background-color .35s}
+  .tile:active{transform:scale(.975)}
+  .m{grid-column:span 2;grid-row:span 2}
+  .w{grid-column:span 4;grid-row:span 2}
+  .tall{grid-column:span 2;grid-row:span 4}
+  @media(max-width:899px){.tall{grid-column:span 4;grid-row:span 3}}
+  .accent{background:var(--accent);color:var(--accent-ink)}
+  .banana{background:var(--banana);color:#000}
+  .teal{background:#008a8a}.violet{background:#5c2d91}.crimson{background:#a20025}
+  .green{background:#008a00}.lime{background:#5c9a00}.orange{background:#d83c01}
+  .magenta{background:#d80073}.cyan{background:#1ba1e2}.steel{background:#2b5797}
+  .mauve{background:#76608a}.olive{background:#6d8764}.brown{background:#825a2c}.indigo{background:#4b0082}
+  .label{position:absolute;left:10px;right:8px;bottom:8px;font-size:13.5px;font-weight:600;line-height:1.2;z-index:3}
+  .s .label,.small-label{font-size:11px;left:7px;bottom:6px}
+  .glyph{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:18px}
+  .glyph svg{width:46px;height:46px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:square;stroke-linejoin:miter}
+  .s .glyph svg{width:28px;height:28px}
+  .s .glyph{padding-bottom:14px}
+  .tile .body{position:absolute;inset:0;padding:14px 16px 34px;display:flex;flex-direction:column}
+  .tile img.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+  .tile .shade{position:absolute;inset:auto 0 0;height:56px;background:linear-gradient(transparent,rgba(0,0,0,.78));z-index:2}
+  .badge{position:absolute;top:10px;right:12px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.92;z-index:3}
+  .big{font-weight:300;letter-spacing:-.02em;line-height:1.02}
+  .sub{font-size:13.5px;opacity:.92;line-height:1.35}
+  .desc{font-size:13.5px;line-height:1.38;opacity:.95}
+  @media(max-width:480px){.desc{font-size:12.5px}.tile .body{padding:11px 12px 32px}}
+
+  /* live tile flip */
+  .flip{perspective:900px;background:none;overflow:visible}
+  .flip .inner{position:absolute;inset:0;transform-style:preserve-3d;animation:tileflip 11s cubic-bezier(.6,.05,.25,1) infinite}
+  .flip .face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:background-color .35s}
+  .flip .back{transform:rotateX(180deg)}
+  @keyframes tileflip{
+    0%,38%{transform:rotateX(0)} 47%,86%{transform:rotateX(180deg)} 95%,100%{transform:rotateX(360deg)}
+  }
+  .d1 .inner{animation-duration:13s;animation-delay:2.4s}
+  .d2 .inner{animation-duration:15s;animation-delay:5s}
+  .d3 .inner{animation-duration:12s;animation-delay:7.5s}
+  @media(prefers-reduced-motion:reduce){
+    .flip .inner,.panel{animation:none}
+    html{scroll-behavior:auto}
+  }
+
+  /* clock */
+  .clock .time{font-size:clamp(38px,9vw,56px);font-weight:300;letter-spacing:-.03em;line-height:1}
+  .clock .day{font-size:15px;margin-top:6px}
+  .clock .date{font-size:13px;color:var(--dim)}
+
+  /* accent picker */
+  .swatches{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+  .swatches button{width:40px;height:40px;border:2px solid transparent;padding:0;cursor:pointer;position:relative}
+  .swatches button[aria-pressed="true"]{border-color:#fff}
+  .swatches button[aria-pressed="true"]::after{content:"";position:absolute;inset:0;border:2px solid #000}
+  .accent-name{font-size:13px;color:var(--dim);margin-top:4px}
+  .accent-name b{color:#fff;font-weight:600}
+
+  /* text blocks */
+  h2.section{font-size:clamp(30px,6vw,42px);font-weight:300;letter-spacing:-.02em;margin:44px 0 4px;line-height:1.08}
+  h2.section:first-child{margin-top:6px}
+  .lede{color:#d6d6d6;font-size:17px;line-height:1.55;max-width:68ch;margin:10px 0 20px}
+  .lede b{color:#fff}
+  .accentbar{width:52px;height:5px;background:var(--accent);margin:14px 0 18px;transition:background .35s}
+  .note{color:var(--dim);font-size:13.5px;margin:14px 2px 0;max-width:70ch}
+  .note a{color:#fff}
+
+  /* schedule */
+  .week{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
+  @media(min-width:700px){.week{grid-template-columns:repeat(7,1fr)}}
+  .day-tile{aspect-ratio:1;background:#1a1a1a;color:var(--faint);padding:10px;position:relative}
+  .day-tile .d{font-size:20px;font-weight:300;color:#c8c8c8}
+  .day-tile .st{position:absolute;left:10px;bottom:9px;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+  .day-tile.live{background:var(--accent);color:var(--accent-ink);transition:background .35s}
+  .day-tile.live .d{color:inherit}
+  .day-tile.today{outline:2px solid #fff;outline-offset:-2px}
+
+  .facts{display:grid;gap:var(--gap);grid-template-columns:1fr 1fr}
+  @media(min-width:700px){.facts{grid-template-columns:repeat(4,1fr)}}
+  .fact{background:#161616;padding:16px}
+  .fact .n{font-size:30px;font-weight:300;letter-spacing:-.02em;line-height:1.05}
+  .fact .c{font-size:12.5px;color:var(--dim);margin-top:6px;line-height:1.35}
+  .colors{display:flex;gap:8px;margin-top:12px}
+  .colors i{width:26px;height:26px;display:block;border:1px solid #3a3a3a}
+
+  .split{display:grid;gap:20px}
+  @media(min-width:820px){.split{grid-template-columns:1.5fr 1fr;align-items:start}}
+  .split img{width:100%;height:100%;max-height:460px;object-fit:cover;object-position:50% 15%;display:block}
+  ul.metro{list-style:none;margin:0;padding:0}
+  ul.metro li{padding:12px 0 12px 26px;border-bottom:1px solid #262626;position:relative;color:#d6d6d6}
+  ul.metro li::before{content:"";position:absolute;left:0;top:19px;width:10px;height:10px;background:var(--accent);transition:background .35s}
+  ul.metro b{color:#fff;font-weight:600}
+
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--accent-ink);text-decoration:none;
+    font-weight:600;font-size:15px;padding:13px 20px;margin:18px 8px 0 0;border:0;cursor:pointer;transition:background .35s}
+  .btn.ghost{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+
+  footer{max-width:1120px;margin:0 auto;padding:26px 14px 44px;border-top:1px solid #262626;color:var(--dim);font-size:13.5px}
+  @media(min-width:700px){footer{padding:26px 24px 48px}}
+  footer .fl{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+  footer a{color:#fff;text-decoration:none;padding:6px 0}
+  footer a:hover{text-decoration:underline}
+  footer img{width:auto;height:44px;object-fit:contain}
+
+  /* Ask Nana sheet */
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:50;display:none}
+  .scrim.on{display:block}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;background:#111;border-top:5px solid var(--banana);
+    max-height:86dvh;overflow:auto;display:none;animation:sheetin .35s cubic-bezier(.1,.9,.2,1) both;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  .sheet.on{display:block}
+  @keyframes sheetin{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+  .sheet .in{max-width:760px;margin:0 auto;padding:22px 18px 30px}
+  .sheet h2{font-size:36px;font-weight:300;margin:0;letter-spacing:-.02em}
+  .sheet .x{float:right;background:none;border:0;color:#fff;font-size:26px;cursor:pointer;width:44px;height:44px;line-height:1}
+  .q{display:block;width:100%;text-align:left;background:#1c1c1c;color:#fff;border:0;font:inherit;font-size:15.5px;
+    padding:15px 16px;margin-top:8px;cursor:pointer}
+  .q[aria-expanded="true"]{background:var(--accent);color:var(--accent-ink)}
+  .a{display:none;padding:14px 16px 18px;color:#d6d6d6;line-height:1.55;background:#161616}
+  .a.on{display:block}
+  .a a{color:#fff}
+
+  /* full blog post + print-order form */
+  .post-meta{font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 10px}
+  .sheet article h3{font-size:clamp(30px,7vw,42px);font-weight:300;letter-spacing:-.02em;line-height:1.08;margin:0 0 18px}
+  .post-body{color:#d6d6d6;font-size:16.5px;line-height:1.62;max-width:68ch}
+  .post-body p{margin:0 0 16px}
+  .post-body a{color:#fff;text-decoration-color:var(--banana);text-underline-offset:3px}
+  .post-body strong{color:#fff}
+  .sheet h3.order-title{font-size:30px;font-weight:300;letter-spacing:-.02em;margin:36px 0 6px}
+  .order label{display:block;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:16px 0 6px}
+  .order input,.order select,.order textarea{width:100%;background:#1c1c1c;color:#fff;border:2px solid #333;
+    font:inherit;font-size:16px;padding:13px 14px;border-radius:0;appearance:none}
+  .order textarea{min-height:96px;resize:vertical}
+  .order input:focus,.order select:focus,.order textarea:focus{outline:2px solid #fff;outline-offset:1px;border-color:#fff}
+  .order .row{display:grid;gap:0 12px}
+  @media(min-width:620px){.order .row{grid-template-columns:1fr 1fr}}
+  .order-status{color:var(--banana);font-size:14px;margin:14px 0 0;min-height:1.2em}
+</style>
+<style>.chroma{background:linear-gradient(90deg,#ff004c,#ff8a00,#ffee00,#44d62c,#00c2ff,#7a00ff,#ff004c);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:chroma 4s linear infinite}@keyframes chroma{to{background-position:200% 0}}</style>
+<style>
+  /* store content only — header/footer CSS above is copied from index.html */
+  .pivot a.pivot-link{padding:4px 0;color:#5c5c5c;text-decoration:none;font-weight:300;font-size:clamp(30px,5vw,44px);letter-spacing:-.02em;line-height:1.08;transition:color .2s}
+  .pivot a.pivot-link:hover{color:#c8c8c8}
+  .store-h1{font-size:clamp(52px,9vw,84px);font-weight:200;line-height:.95;margin:18px 0 4px;color:#fff}
+  .store-coming{display:inline-block;background:#44d62c;color:#000;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:14px;padding:6px 14px;margin:14px 0 10px}
+  .store-sub{color:#cfcfd6;font-size:18px;font-weight:300;max-width:760px;margin:6px 0 28px}
+  .store-tiles{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:var(--unit);grid-auto-flow:dense;gap:var(--gap);margin:0 0 36px}
+  @media(min-width:900px){.store-tiles{grid-template-columns:repeat(8,1fr)}}
+  .store-tile{background:#1f1f1f;padding:16px;overflow:hidden;position:relative}
+  .store-tile.sz-w{grid-column:span 4;grid-row:span 2}
+  .store-tile.sz-m{grid-column:span 2;grid-row:span 2}
+  .store-tile.sz-s{grid-column:span 2;grid-row:span 1;padding:12px 14px}
+  .store-tile.sz-s b{font-size:19px;margin-bottom:2px}
+  .store-tile.sz-s p{display:none}
+  .store-tile.sz-s p:last-child{display:block}
+  .store-tile b{display:block;font-size:28px;font-weight:300;color:#fff;margin-bottom:8px}
+  .store-tile p{margin:0;color:#cfcfd6}
+  .store-tile .price{font-size:34px;font-weight:200;color:#fff}
+  .store-tile.green{background:#44d62c}.store-tile.green b,.store-tile.green p{color:#000}
+  .store-tile.blue{background:#00a4ef}.store-tile.blue b,.store-tile.blue p{color:#000}
+  .store-tile.yellow{background:#f5c400}.store-tile.yellow b,.store-tile.yellow p{color:#000}
+  .store-tile.purple{background:#7a00ff}
+  #paypalCheckout{background:#111;color:#fff;padding:24px;margin:0 0 36px;border-top:5px solid #f5c400}
+  #paypalCheckout h2{font-size:36px;font-weight:200;margin:0 0 8px}
+  #paypalCheckout select,#paypalCheckout input{padding:10px;font:inherit}
+  .pp-cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:18px 0 14px;max-width:760px}
+  .pp-cat{border:0;padding:22px;text-align:left;font:inherit;font-size:28px;font-weight:300;cursor:pointer;color:#000;min-height:110px}
+  .pp-cat span{display:block;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-top:6px}
+  .pp-cat.yellow{background:#f5c400}.pp-cat.blue{background:#00a4ef}.pp-cat.purple{background:#7a00ff;color:#fff}.pp-cat.orange{background:#f7630c;color:#fff}.pp-cat.green{background:#44d62c}.pp-cat.magenta{background:#e3008c;color:#fff}
+  .pp-cat{opacity:.78}.pp-cat.on{opacity:1;outline:3px solid #fff;outline-offset:-3px}
+  #ppNote{color:#cfcfd6}
+</style>
+</head>
+<body>
+<div class="status">
+  <span class="chip">Arizona, USA</span>
+  <span class="tagline">Streaming · Printing · Apps</span>
+  <span class="spacer"></span>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20h3v-5H2zm5 0h3v-9H7zm5 0h3V7h-3zm5 0h3V3h-3z"/></svg>
+  <span class="batt" aria-hidden="true"><span style="position:absolute;inset:0;display:grid;place-items:center;font-size:9px;line-height:1;color:#000">⚡</span></span>
+  <span id="statusClock">--:--</span>
+</div>
+
+<header>
+  <p class="apptitle"><img src="nanatech-mark.svg" alt="" aria-hidden="true" style="height:26px;width:auto;vertical-align:-8px;margin-right:10px"><b>Nanatech</b> Creative Studios</p>
+  <nav class="pivot" role="tablist" aria-label="Site sections">
+    <a class="pivot-link" href="index.html">start</a>
+    <a class="pivot-link" href="web.html">web</a>
+    <a class="store-tab" href="xtremis.html"><span class="chroma">xtremis</span></a>
+    <a class="xtremis-tab" href="store.html">store</a>
+    <a class="pivot-link" href="index.html#printing">print</a>
+    <a class="pivot-link" href="index.html#studio">studio</a>
+    <a class="pivot-link" href="index.html#news">news</a>
+    <a class="pivot-link" href="index.html#contact">contact</a>
+  </nav>
+</header>
+<main class="wrap">
+  <h1 class="store-h1">pillola</h1>
+  <p class="store-sub">Our pill reminder, prototype live right here. Add your meds and times, tap taken when you take them. Your list stays on your device — nothing is sent anywhere. No ads, ever.</p>
+  <div style="display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start">
+    <div style="width:340px;max-width:100%;background:#111;border:3px solid #333;border-radius:28px;padding:18px 16px 22px;box-shadow:0 18px 50px rgba(0,0,0,.6)">
+      <div style="display:flex;justify-content:space-between;font-size:11px;letter-spacing:.14em;color:#a6a6a6;text-transform:uppercase"><span>💊 Pillola</span><span id="phoneClock">--:--</span></div>
+      <div style="background:#d80073;padding:20px;margin-top:14px;min-height:170px;position:relative">
+        <div style="font-size:15px;opacity:.92">Next dose</div>
+        <div style="font-size:44px;font-weight:200;line-height:1.1" id="nextDose">—</div>
+        <div style="font-size:16px" id="nextIn">Add a med to get started 🍌</div>
+        <div style="position:absolute;left:20px;bottom:14px;font-size:13px;font-weight:600">Pillola</div>
+      </div>
+      <div id="medList" style="display:grid;gap:8px;margin-top:8px"></div>
+      <div style="text-align:center;color:#767676;font-size:22px;margin-top:14px">‹ &nbsp; ❖ &nbsp; ⌕</div>
+    </div>
+    <div style="flex:1;min-width:280px;max-width:560px">
+      <h2 style="font-size:36px;font-weight:200;margin:0 0 14px">add a med</h2>
+      <label style="display:block;margin-bottom:12px">Med name
+        <input id="medName" type="text" placeholder="e.g. Morning pill" style="display:block;margin-top:6px;padding:12px;font-size:16px;width:100%"></label>
+      <label style="display:block;margin-bottom:12px">Time
+        <input id="medTime" type="time" style="display:block;margin-top:6px;padding:12px;font-size:16px;width:100%"></label>
+      <label style="display:block;margin-bottom:16px">Note (optional)
+        <input id="medNote" type="text" placeholder="e.g. with food" style="display:block;margin-top:6px;padding:12px;font-size:16px;width:100%"></label>
+      <button id="addMed" style="background:#f5c400;color:#000;border:0;padding:14px 22px;font-size:17px;font-weight:700;cursor:pointer">Add med 🍌</button>
+      <button id="notifyBtn" style="background:#2b5797;color:#fff;border:0;padding:14px 22px;font-size:17px;cursor:pointer;margin-left:8px">Turn on reminders</button>
+      <p style="color:#a6a6a6;margin-top:22px;max-width:520px">Prototype notes: reminders fire while this page is open. The Android app will remind you even when it's closed. Tap a med tile to mark it taken today; tap ✕ to remove it.</p>
+      <p><a href="store.html" style="color:#f5c400">See the apps in the store →</a></p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="fl">
+    <img src="nanatech-logo.svg" alt="Nanatech Creative Studios logo — a hexagon banana" style="height:44px;width:auto">
+    <span><b style="color:#fff">Nanatech Creative Studios LLC</b> · Arizona, USA</span>
+    <a href="privacy.html">Privacy Policy</a> <a href="terms.html">Terms of Service</a>
+    <a href="mailto:ciao@nanatechcreativestudios.com">ciao@nanatechcreativestudios.com</a>
+    <a href="tel:+16236286342">(623) 628-6342</a> · <a href="/employees.html" style="color:#f5c400">team</a>
+    <span>© 2026–2027 Nanatech Creative Studios LLC · Disabled &amp; veteran owned</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+ function clock(){var e=document.getElementById('phoneClock');if(e)e.textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});}
+ clock();setInterval(clock,30000);
+ var colors=['#008a8a','#5c2d91','#a20025','#008a00','#d83c01','#2b5797','#d80073','#f5c400'];
+ var meds=[]; try{meds=JSON.parse(localStorage.getItem('pillolaMeds')||'[]')}catch(e){}
+ function save(){try{localStorage.setItem('pillolaMeds',JSON.stringify(meds))}catch(e){}}
+ function today(){return new Date().toDateString()}
+ function fmt(t){var p=t.split(':'),d=new Date();d.setHours(p[0],p[1],0,0);return d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
+ function render(){
+  var list=document.getElementById('medList'); list.innerHTML='';
+  meds.slice().sort(function(a,b){return a.time<b.time?-1:1}).forEach(function(m){
+   var taken=m.takenDay===today();
+   var div=document.createElement('div');
+   div.style.cssText='padding:14px;min-height:86px;position:relative;cursor:pointer;background:'+(taken?'#1f1f1f':colors[m.color%colors.length])+';color:'+(m.color%colors.length===7&&!taken?'#000':'#fff');
+   div.innerHTML='<div style="font-size:26px;font-weight:200">'+fmt(m.time)+'</div><div style="font-size:16px;font-weight:600">'+m.name+(taken?' ✓ taken':'')+'</div>'+(m.note?'<div style="font-size:13px;opacity:.9">'+m.note+'</div>':'')+'<span data-del style="position:absolute;top:8px;right:12px;font-size:18px">✕</span>';
+   div.onclick=function(ev){
+     if(ev.target.hasAttribute('data-del')){meds=meds.filter(function(x){return x!==m});}
+     else{m.takenDay=taken?'':today();}
+     save();render();
+   };
+   list.appendChild(div);
+  });
+  updateNext();
+ }
+ function updateNext(){
+  var now=new Date(),best=null,bestD=null;
+  meds.forEach(function(m){
+   if(m.takenDay===today())return;
+   var p=m.time.split(':'),d=new Date();d.setHours(p[0],p[1],0,0);
+   if(d<now)d.setDate(d.getDate()+1);
+   if(!bestD||d<bestD){best=m;bestD=d;}
+  });
+  var nd=document.getElementById('nextDose'),ni=document.getElementById('nextIn');
+  if(!best){nd.textContent=meds.length?'All done ✓':'—';ni.textContent=meds.length?'Every dose taken today. Bravo, famiglia.':'Add a med to get started 🍌';return;}
+  nd.textContent=fmt(best.time);
+  var mins=Math.round((bestD-now)/60000);
+  ni.textContent=best.name+' · '+(mins<60?'in '+mins+' min':'in '+Math.floor(mins/60)+'h '+(mins%60)+'m');
+ }
+ document.getElementById('addMed').onclick=function(){
+  var name=document.getElementById('medName').value.trim(),time=document.getElementById('medTime').value,note=document.getElementById('medNote').value.trim();
+  if(!name||!time){alert('Give the med a name and a time, famiglia.');return;}
+  meds.push({name:name,time:time,note:note,color:meds.length,takenDay:''});
+  document.getElementById('medName').value='';document.getElementById('medNote').value='';
+  save();render();
+ };
+ document.getElementById('notifyBtn').onclick=function(){
+  if(!('Notification' in window)){alert('This browser does not support reminders.');return;}
+  Notification.requestPermission().then(function(p){alert(p==='granted'?'Reminders on. Keep this page open and Pillola will tap your shoulder.':'Reminders stay off — you can turn them on anytime.');});
+ };
+ setInterval(function(){
+  updateNext();
+  var now=new Date(),hhmm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  meds.forEach(function(m){
+   if(m.time===hhmm&&m.takenDay!==today()&&m.notified!==today()+hhmm){
+     m.notified=today()+hhmm;save();
+     if('Notification' in window&&Notification.permission==='granted')new Notification('💊 Pillola',{body:'Time for '+m.name+(m.note?' — '+m.note:'')});
+   }
+  });
+ },20000);
+ render();
+})();
+</script>
+<script>
+(function(){var y0=null,pull=0,el=document.createElement("div");el.textContent="🍌";el.style.cssText="position:fixed;top:-50px;left:50%;transform:translateX(-50%);font-size:30px;z-index:9999;transition:top .2s;pointer-events:none";document.body.appendChild(el);
+addEventListener("touchstart",function(e){if(scrollY<=0)y0=e.touches[0].clientY;},{passive:true});
+addEventListener("touchmove",function(e){if(y0===null)return;pull=e.touches[0].clientY-y0;if(pull>10)el.style.top=Math.min(pull-40,30)+"px";},{passive:true});
+addEventListener("touchend",function(){if(pull>90){el.textContent="🍌 refreshing…";el.style.fontSize="16px";el.style.color="#f5c400";setTimeout(function(){location.reload();},250);}else{el.style.top="-50px";}y0=null;pull=0;});})();
+</script>
+</body>
+</html>
