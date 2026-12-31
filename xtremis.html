@@ -170,5 +170,38 @@ addEventListener("touchend",function(){if(pull>90){el.textContent="🍌 refreshi
  });
 })();
 </script>
-<script>(function(){function t(){var e=document.getElementById('statusClock');if(e)e.textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});}t();setInterval(t,30000);})();</script></body>
+<script>(function(){function t(){var e=document.getElementById('statusClock');if(e)e.textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});}t();setInterval(t,30000);})();</script><style>
+.tileflipall{position:relative;overflow:hidden;perspective:900px}
+.tileflipall .tf-inner{position:absolute;inset:0;transform-style:preserve-3d;animation:tileflip 12s cubic-bezier(.6,.05,.25,1) infinite}
+.tileflipall .tf-face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.tileflipall .tf-back{transform:rotateX(180deg);display:grid;place-items:center;color:#fff}
+.tileflipall .tf-back svg{width:56px;height:56px;fill:#fff;margin-bottom:20px}
+.tileflipall .tf-label{position:absolute;left:10px;bottom:8px;right:10px;font-size:13.5px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes tileflip{0%,38%{transform:rotateX(0)}50%,88%{transform:rotateX(180deg)}100%{transform:rotateX(360deg)}}
+@media (prefers-reduced-motion:reduce){.tileflipall .tf-inner{animation:none}}
+</style>
+<script>
+(function(){
+ var icon='<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="5" width="17" height="17"/><rect x="26" y="5" width="17" height="17"/><rect x="5" y="26" width="17" height="17"/><rect x="26" y="26" width="17" height="17"/></svg>';
+ document.querySelectorAll('.tile').forEach(function(tile,i){
+  if(tile.classList.contains('flip')||tile.classList.contains('autoflip')||tile.hasAttribute('data-noflip'))return;
+  if(tile.querySelector('input,button,select,textarea,form'))return;
+  var cs=getComputedStyle(tile),bg=cs.backgroundColor,pad=cs.padding;
+  var m=bg.match(/\d+/g),lum=m?(0.299*m[0]+0.587*m[1]+0.114*m[2]):0;
+  var backBg=(lum>150||bg==='rgba(0, 0, 0, 0)')?'#5c2d91':bg;
+  var label=(tile.getAttribute('aria-label')||'').trim();
+  if(!label){var h=tile.querySelector('h2,h3,strong,b');label=h?h.textContent.trim():tile.textContent.trim().split('\n')[0].trim();}
+  label=label.slice(0,42);
+  var front=document.createElement('div');front.className='tf-face';front.style.padding=pad;front.style.background=bg;
+  while(tile.firstChild)front.appendChild(tile.firstChild);
+  var back=document.createElement('div');back.className='tf-face tf-back';back.style.background=backBg;
+  back.innerHTML=icon+'<span class="tf-label"></span>';back.querySelector('.tf-label').textContent=label;
+  var inner=document.createElement('div');inner.className='tf-inner';inner.style.animationDelay=((i%6)*1.9)+'s';
+  inner.appendChild(front);inner.appendChild(back);
+  tile.style.minHeight=Math.max(tile.offsetHeight,front.scrollHeight)+'px';
+  tile.style.padding='0';tile.classList.add('tileflipall');tile.appendChild(inner);
+ });
+})();
+</script>
+</body>
 </html>
